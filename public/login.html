@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>Amigo Secreto — Entrar</title>
+<meta name="theme-color" content="#B91C1C"/>
+<link rel="manifest" href="manifest.json"/>
+<link rel="icon" href="icons/icon-192.png"/>
+<link rel="apple-touch-icon" href="icons/icon-192.png"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body class="auth-body">
+<main class="auth-card">
+
+  <div class="auth-brand">
+    <div class="auth-icon">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="3" y="15" width="26" height="14" rx="2" fill="white"/>
+        <rect x="2" y="11" width="28" height="6" rx="2" fill="rgba(255,255,255,0.85)"/>
+        <rect x="13" y="11" width="6" height="18" fill="#FCD34D"/>
+        <rect x="2" y="13" width="28" height="2.5" fill="#FCD34D"/>
+        <path d="M16 11 C13 5 7 6 7 11" stroke="#FCD34D" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M16 11 C19 5 25 6 25 11" stroke="#FCD34D" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <circle cx="16" cy="11" r="2.5" fill="#F59E0B"/>
+      </svg>
+    </div>
+    <h1>Amigo Secreto</h1>
+    <p>Organize seus sorteios de forma simples</p>
+  </div>
+
+  <div class="auth-tabs">
+    <button type="button" class="auth-tab active" data-tab="login">Entrar</button>
+    <button type="button" class="auth-tab" data-tab="register">Cadastrar</button>
+  </div>
+
+  <!-- Google Sign-In -->
+  <div id="google-signin-container"></div>
+  <div class="auth-or" id="auth-or" hidden><span>ou</span></div>
+
+  <!-- Login form -->
+  <form id="loginForm" autocomplete="on">
+    <div class="form-group">
+      <label for="loginEmail">Email</label>
+      <input type="email" id="loginEmail" name="email" required autocomplete="email" placeholder="seu@email.com"/>
+    </div>
+    <div class="form-group">
+      <label for="loginPassword">Senha</label>
+      <input type="password" id="loginPassword" name="password" required autocomplete="current-password" placeholder="••••••••"/>
+    </div>
+    <div id="loginError" class="form-error" hidden></div>
+    <button type="submit" class="btn-auth" id="loginBtn">Entrar</button>
+    <button type="button" class="forgot-link" id="forgotLink">Esqueceu a senha?</button>
+  </form>
+
+  <!-- Register form -->
+  <form id="registerForm" hidden autocomplete="on">
+    <div class="form-group">
+      <label for="regName">Seu nome</label>
+      <input type="text" id="regName" name="name" required autocomplete="name" placeholder="Como você se chama" minlength="2" maxlength="100"/>
+    </div>
+    <div class="form-group">
+      <label for="regEmail">Email</label>
+      <input type="email" id="regEmail" name="email" required autocomplete="email" placeholder="seu@email.com"/>
+    </div>
+    <div class="form-group">
+      <label for="regPassword">Senha</label>
+      <input type="password" id="regPassword" name="password" required autocomplete="new-password" placeholder="Mínimo 8 caracteres" minlength="8"/>
+    </div>
+    <div class="form-group">
+      <label for="regConfirm">Confirmar senha</label>
+      <input type="password" id="regConfirm" name="passwordConfirm" required autocomplete="new-password" placeholder="Repita a senha" minlength="8"/>
+    </div>
+    <div id="registerError" class="form-error" hidden></div>
+    <button type="submit" class="btn-auth" id="registerBtn">Criar conta</button>
+  </form>
+
+  <!-- Forgot password -->
+  <section id="forgotSection" hidden>
+    <p style="font-size:.88rem;color:var(--text-muted);margin:0 0 1rem">Informe seu email para receber o link de redefinição.</p>
+    <form id="forgotForm">
+      <div class="form-group">
+        <label for="forgotEmail">Email</label>
+        <input type="email" id="forgotEmail" required placeholder="seu@email.com"/>
+      </div>
+      <div id="forgotError" class="form-error" hidden></div>
+      <div id="forgotSuccess" class="form-success" hidden>Link enviado! Verifique sua caixa de entrada.</div>
+      <button type="submit" class="btn-auth">Enviar link</button>
+      <button type="button" class="forgot-link" id="backToLogin">← Voltar ao login</button>
+    </form>
+  </section>
+
+</main>
+<script src="login.js"></script>
+</body>
+</html>

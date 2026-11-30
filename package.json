@@ -1,0 +1,26 @@
+{
+  "name": "amigo-secreto",
+  "version": "1.0.0",
+  "description": "Organizador de amigo secreto — PWA",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "icons": "node data/generate-icons.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "compression": "^1.8.2",
+    "connect-pg-simple": "^10.0.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-session": "^1.18.1",
+    "nanoid": "^3.3.7",
+    "nodemailer": "^6.9.9",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.5"
+  }
+}

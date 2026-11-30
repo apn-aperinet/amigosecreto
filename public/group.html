@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>Grupo — Amigo Secreto</title>
+<meta name="theme-color" content="#B91C1C"/>
+<link rel="manifest" href="manifest.json"/>
+<link rel="icon" href="icons/icon-192.png"/>
+<link rel="apple-touch-icon" href="icons/icon-192.png"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- Topbar -->
+<header class="topbar">
+  <div style="display:flex;align-items:center;gap:.25rem">
+    <a class="btn-back" href="/" title="Voltar">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </a>
+    <span class="brand" style="font-size:.95rem">Amigo Secreto</span>
+  </div>
+  <div class="user-menu">
+    <button class="avatar-btn" id="avatarBtn"><span id="userInitials">?</span></button>
+    <div class="user-dropdown" id="userDropdown" hidden>
+      <div class="dropdown-info">
+        <div class="dropdown-name" id="dropdownName"></div>
+        <div class="dropdown-email" id="dropdownEmail"></div>
+      </div>
+      <button class="dropdown-item danger" id="logoutBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Sair
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Group hero -->
+<div class="group-hero" id="groupHero">
+  <div style="max-width:760px;margin:0 auto">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:.5rem">
+      <h1 class="group-hero-name" id="heroName">Carregando…</h1>
+      <span id="heroBadge"></span>
+    </div>
+    <div class="group-hero-meta" id="heroMeta"></div>
+  </div>
+</div>
+
+<!-- Main -->
+<main class="main-content">
+
+  <!-- Join group banner (shown when arriving via invite link, not a member yet) -->
+  <div class="card" id="joinBanner" hidden style="border-left:4px solid var(--red);display:flex;align-items:center;gap:1rem;flex-wrap:wrap">
+    <div style="flex:1">
+      <div style="font-weight:700;margin-bottom:.2rem">Você ainda não é participante</div>
+      <div style="font-size:.85rem;color:var(--text-muted)">Entre neste grupo para participar do sorteio.</div>
+    </div>
+    <button class="btn-primary" id="joinFromBannerBtn">Entrar no grupo</button>
+  </div>
+
+  <!-- Scheduled draw notice -->
+  <div class="scheduled-info" id="scheduledInfo" hidden>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    <span id="scheduledText"></span>
+  </div>
+
+  <!-- Invite section -->
+  <div class="card" id="inviteSection">
+    <div class="card-title">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      Convite
+    </div>
+    <div class="invite-row">
+      <input type="text" id="inviteLinkInput" class="invite-link-input" readonly/>
+      <button class="btn-copy" id="copyLinkBtn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        Copiar
+      </button>
+    </div>
+    <button class="btn-secondary btn-sm" id="sendInviteBtn" style="margin-top:.6rem">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      Convidar por email
+    </button>
+  </div>
+
+  <!-- Members -->
+  <div class="card">
+    <div class="card-title">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Participantes
+      <span class="count" id="memberCountLabel"></span>
+    </div>
+    <div class="members-list" id="membersList">
+      <div class="spinner" style="width:28px;height:28px;border-width:2px;margin:1rem auto"></div>
+    </div>
+  </div>
+
+  <!-- Gift hint -->
+  <div class="card" id="hintSection">
+    <div class="card-title">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      Minha dica de presente
+    </div>
+    <p class="card-desc">O que você gostaria de ganhar? Todos no grupo podem ver.</p>
+    <textarea id="hintTextarea" class="hint-textarea" placeholder="Ex: Gosto de livros, café especial, itens de papelaria, chocolate 70%…" maxlength="500"></textarea>
+    <div style="display:flex;align-items:center;gap:.75rem;margin-top:.5rem">
+      <button class="btn-primary btn-sm" id="saveHintBtn">Salvar dica</button>
+      <span class="hint-saved" id="hintSavedLabel" hidden>✓ Salvo</span>
+    </div>
+  </div>
+
+  <!-- Actions -->
+  <div class="actions-section">
+    <button class="btn-draw" id="drawBtn" hidden>🎲 Realizar Sorteio</button>
+    <button class="btn-reveal" id="revealBtn" hidden>🎁 Ver meu amigo secreto</button>
+    <div hidden id="revealedInfo" style="text-align:center;padding:.5rem;font-size:.85rem;color:var(--text-muted)">Você já revelou seu amigo secreto</div>
+    <button class="btn-danger btn-sm" id="deleteGroupBtn" hidden>Excluir grupo</button>
+  </div>
+
+</main>
+
+<div id="toasts"></div>
+
+<!-- Reveal overlay -->
+<div class="reveal-overlay" id="revealOverlay" hidden>
+  <div class="reveal-container">
+    <button class="reveal-close" id="revealClose">✕</button>
+    <div class="reveal-card" id="revealCard">
+      <div class="reveal-inner" id="revealInner">
+        <!-- Front -->
+        <div class="reveal-front">
+          <div class="reveal-gift-icon">🎁</div>
+          <div style="font-size:1.1rem;font-weight:700">Seu amigo secreto</div>
+          <div class="reveal-tap-hint">Toque para revelar</div>
+        </div>
+        <!-- Back -->
+        <div class="reveal-back">
+          <div class="reveal-label">Você compra para</div>
+          <div class="reveal-name" id="revealName">…</div>
+          <div class="reveal-hint-box" id="revealHintBox" hidden>
+            <div class="reveal-hint-label">💡 Dica de presente</div>
+            <div id="revealHintText"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Convidar por email -->
+<div class="modal-overlay" id="modalSendInvite" hidden>
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Convidar por email</h3>
+      <button class="btn-icon" id="closeSendInvite">✕</button>
+    </div>
+    <div class="form-group">
+      <label>Emails (um por linha)</label>
+      <textarea id="inviteEmails" rows="4" class="hint-textarea" placeholder="amigo1@email.com&#10;amigo2@email.com&#10;amigo3@email.com"></textarea>
+    </div>
+    <div id="inviteEmailsError" class="form-error" hidden></div>
+    <button class="btn-auth" id="confirmSendInviteBtn">Enviar convites</button>
+  </div>
+</div>
+
+<script src="group.js"></script>
+</body>
+</html>
