@@ -612,7 +612,8 @@ app.get("/api/groups/:id/reveal", requireAuth, async (req, res) => {
     if (!mem.length) return res.status(403).json({ error: "Acesso negado" });
 
     const { rows } = await pool.query(
-      `SELECT u.display_name, u.email, u.avatar_url, gm.gift_hint
+      `SELECT u.display_name AS receiver_name, u.email AS receiver_email,
+              u.avatar_url AS receiver_avatar, gm.gift_hint AS receiver_hint
        FROM secret_draws sd
        JOIN users u ON u.id = sd.receiver_id
        JOIN group_members gm ON gm.group_id = sd.group_id AND gm.user_id = sd.receiver_id
