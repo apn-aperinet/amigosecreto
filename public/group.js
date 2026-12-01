@@ -328,12 +328,19 @@ document.getElementById('confirmSendInviteBtn').addEventListener('click', async 
 async function handleInviteCode() {
   const code = new URLSearchParams(location.search).get('code');
   if (!code) return false;
-  // look up group by invite code
+  // If not logged in, let init redirect to login preserving ?code= param
+  if (!getToken()) return false;
+  // Look up group by invite code (public endpoint)
   const { ok, data } = await apiFetch('/api/groups/join/' + encodeURIComponent(code));
   if (!ok) { toast('Código de convite inválido.', 'error'); return true; }
-  // redirect to group page with id
+  // Auto-join so membership exists before GET /api/groups/:id is called
+  const joinRes = await apiFetch('/api/groups/join/' + encodeURIComponent(code), { method: 'POST' });
+  if (!joinRes.ok && joinRes.data && joinRes.data.error) {
+    toast(joinRes.data.error, 'error');
+    return true;
+  }
   history.replaceState(null, '', '/group.html?id=' + data.id);
-  return false; // let normal flow handle it
+  return false;
 }
 
 // ── init ──────────────────────────────────────────────────────────────────────
