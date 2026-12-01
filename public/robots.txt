@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /group.html
+Disallow: /reset-password.html
+
+Sitemap: https://amigosecreto.aperinet.com.br/sitemap.xml

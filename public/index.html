@@ -3,16 +3,159 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
-<title>Amigo Secreto</title>
+
+<!-- SEO primário -->
+<title>Amigo Secreto Online Grátis — Sorteio e Revelação Digital</title>
+<meta name="description" content="Crie seu grupo de amigo secreto online de graça. Convide amigos por link, defina o valor do presente e realize o sorteio automático. Revele com um cartão especial!"/>
+<meta name="keywords" content="amigo secreto online, sorteio amigo secreto, amigo secreto grátis, criar amigo secreto online, amigo secreto digital, troca de presentes online"/>
+<link rel="canonical" href="https://amigosecreto.aperinet.com.br/"/>
+
+<!-- Open Graph (WhatsApp, Facebook, LinkedIn) -->
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://amigosecreto.aperinet.com.br/"/>
+<meta property="og:title" content="Amigo Secreto Online Grátis — Sorteio e Revelação Digital"/>
+<meta property="og:description" content="Crie grupos, convide amigos por link, sorteio automático e revele seu amigo com um cartão especial. Gratuito e sem instalação!"/>
+<meta property="og:locale" content="pt_BR"/>
+<meta property="og:site_name" content="Amigo Secreto Online"/>
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary"/>
+<meta name="twitter:title" content="Amigo Secreto Online Grátis"/>
+<meta name="twitter:description" content="Crie seu grupo de amigo secreto online de graça. Convide amigos por link e sorteio automático."/>
+
+<!-- PWA -->
 <meta name="theme-color" content="#B91C1C"/>
 <link rel="manifest" href="manifest.json"/>
 <link rel="icon" href="icons/icon-192.png"/>
 <link rel="apple-touch-icon" href="icons/icon-192.png"/>
+
+<!-- Robots -->
+<meta name="robots" content="index, follow"/>
+
 <link rel="stylesheet" href="style.css"/>
+
+<!-- JSON-LD: dados estruturados para Google -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Amigo Secreto Online",
+  "description": "Crie grupos de amigo secreto online gratuitamente. Convide amigos por link, defina o valor do presente, realize o sorteio automático e revele seu amigo com um cartão especial.",
+  "url": "https://amigosecreto.aperinet.com.br",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "BRL"
+  },
+  "featureList": [
+    "Criação de grupos de amigo secreto",
+    "Convite por link",
+    "Sorteio automático agendado",
+    "Revelação digital com cartão especial",
+    "Envio de email com resultado do sorteio",
+    "Dicas de presente",
+    "Login com Google"
+  ]
+}
+</script>
 </head>
 <body>
 
-<!-- Topbar -->
+<!-- ══ LANDING (visível para não-autenticados e crawlers) ══ -->
+<section id="landingSection" class="landing-page">
+  <header class="landing-nav">
+    <a class="brand" href="/">
+      <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+        <rect x="3" y="15" width="26" height="14" rx="2" fill="white"/>
+        <rect x="2" y="11" width="28" height="6" rx="2" fill="rgba(255,255,255,0.8)"/>
+        <rect x="13" y="11" width="6" height="18" fill="#FCD34D"/>
+        <rect x="2" y="13" width="28" height="2.5" fill="#FCD34D"/>
+        <path d="M16 11 C13 5 7 6 7 11" stroke="#FCD34D" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M16 11 C19 5 25 6 25 11" stroke="#FCD34D" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <circle cx="16" cy="11" r="2.5" fill="#F59E0B"/>
+      </svg>
+      Amigo Secreto
+    </a>
+    <a href="/login.html" class="landing-login-link">Entrar</a>
+  </header>
+
+  <div class="landing-hero">
+    <div class="landing-gift">🎁</div>
+    <h1>Amigo Secreto Online<br><span>Grátis e Fácil</span></h1>
+    <p class="landing-lead">Crie seu grupo, convide amigos por link, sorteio automático e revele com um cartão especial. Sem instalar nada!</p>
+    <a href="/login.html" class="landing-cta-btn">Criar meu grupo grátis</a>
+    <p class="landing-badges">
+      <span>✓ Gratuito</span>
+      <span>✓ Sem instalação</span>
+      <span>✓ Funciona no celular</span>
+    </p>
+  </div>
+
+  <div class="landing-features">
+    <div class="landing-feature">
+      <div class="lf-icon">📨</div>
+      <h3>Convite por link</h3>
+      <p>Compartilhe um link ou código e todos entram no grupo em segundos, sem precisar de cadastro prévio.</p>
+    </div>
+    <div class="landing-feature">
+      <div class="lf-icon">🎲</div>
+      <h3>Sorteio automático</h3>
+      <p>Defina uma data e horário para o sorteio acontecer automaticamente. Ou sorteie manualmente quando quiser.</p>
+    </div>
+    <div class="landing-feature">
+      <div class="lf-icon">💌</div>
+      <h3>Resultado por email</h3>
+      <p>Cada participante recebe um email secreto com o nome de quem vai presentear e as dicas de presente.</p>
+    </div>
+    <div class="landing-feature">
+      <div class="lf-icon">✨</div>
+      <h3>Revelação especial</h3>
+      <p>Vire um cartão digital no app para descobrir seu amigo secreto com confetes e animação!</p>
+    </div>
+  </div>
+
+  <div class="landing-how">
+    <h2>Como funciona</h2>
+    <div class="landing-steps">
+      <div class="landing-step">
+        <div class="ls-num">1</div>
+        <h4>Crie um grupo</h4>
+        <p>Dê um nome ao grupo, defina o valor mínimo e máximo do presente e, se quiser, agende o sorteio.</p>
+      </div>
+      <div class="landing-step-arrow">→</div>
+      <div class="landing-step">
+        <div class="ls-num">2</div>
+        <h4>Convide os amigos</h4>
+        <p>Compartilhe o link de convite por WhatsApp ou email. Cada um pode adicionar dicas de presente.</p>
+      </div>
+      <div class="landing-step-arrow">→</div>
+      <div class="landing-step">
+        <div class="ls-num">3</div>
+        <h4>Sorteie e revele</h4>
+        <p>O sorteio garante que ninguém tira a si mesmo. Vire o cartão para descobrir seu amigo secreto!</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="landing-cta-section">
+    <h2>Pronto para começar?</h2>
+    <p>Crie seu primeiro grupo agora — é grátis e leva menos de 1 minuto!</p>
+    <a href="/login.html" class="landing-cta-btn">Criar grupo grátis</a>
+  </div>
+
+  <footer class="landing-footer">
+    <p>Amigo Secreto Online &bull; Gratuito &bull; <a href="/login.html">Entrar</a></p>
+  </footer>
+</section>
+
+<!-- ══ APP (visível apenas para autenticados) ══ -->
+<div id="appSection" hidden>
+
 <header class="topbar">
   <a class="brand" href="/">
     <svg width="26" height="26" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -43,7 +186,6 @@
   </div>
 </header>
 
-<!-- Main -->
 <main class="main-content">
 
   <div class="action-bar">
@@ -126,6 +268,8 @@
     <button class="btn-auth" id="joinConfirmBtn">Entrar no grupo</button>
   </div>
 </div>
+
+</div><!-- /#appSection -->
 
 <script>
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
