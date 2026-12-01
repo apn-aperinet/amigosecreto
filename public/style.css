@@ -1009,6 +1009,26 @@ body {
   to   { transform: scale(1);  opacity: 1; }
 }
 
+.reveal-value-box {
+  background: rgba(255,255,255,.18);
+  border-radius: var(--r-sm);
+  padding: .6rem 1rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-align: center;
+  max-width: 100%;
+  letter-spacing: .02em;
+}
+
+.reveal-value-label {
+  font-size: .72rem;
+  opacity: .8;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  margin-bottom: .2rem;
+  font-weight: 400;
+}
+
 .reveal-hint-box {
   background: rgba(255,255,255,.12);
   border-radius: var(--r-sm);

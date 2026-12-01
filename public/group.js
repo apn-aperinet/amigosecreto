@@ -230,6 +230,16 @@ document.getElementById('revealBtn').addEventListener('click', async () => {
   if (!ok) { toast(data.error || 'Falha ao revelar.', 'error'); return; }
 
   document.getElementById('revealName').textContent = data.receiver_name;
+
+  const valueBox = document.getElementById('revealValueBox');
+  if (group && (group.min_value > 0 || group.max_value > 0)) {
+    document.getElementById('revealValueText').textContent =
+      `${fmtBRL(group.min_value)} – ${fmtBRL(group.max_value)}`;
+    valueBox.hidden = false;
+  } else {
+    valueBox.hidden = true;
+  }
+
   const hintBox  = document.getElementById('revealHintBox');
   const hintText = document.getElementById('revealHintText');
   if (data.receiver_hint) {
