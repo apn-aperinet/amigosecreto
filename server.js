@@ -230,6 +230,8 @@ app.post("/api/auth/google", async (req, res) => {
       return res.status(401).json({ error: "Token inválido (audience)" });
     if (Number(info.exp) < Date.now() / 1000)
       return res.status(401).json({ error: "Token expirado" });
+    if (info.email_verified !== "true" && info.email_verified !== true)
+      return res.status(401).json({ error: "Email Google não verificado" });
 
     const googleId = info.sub;
     const userEmail = (info.email || "").toLowerCase().trim();
@@ -402,14 +404,15 @@ app.post("/api/groups", requireAuth, async (req, res) => {
   const name = String(req.body.name || "").trim().slice(0, 150);
   if (!name || name.length < 2) return res.status(400).json({ error: "Nome inválido (mínimo 2 caracteres)" });
 
-  const minValue = Math.max(0, parseFloat(req.body.min_value) || 0);
-  const maxValue = Math.max(0, parseFloat(req.body.max_value) || 0);
+  const minValue = Math.max(0, parseFloat(req.body.minValue ?? req.body.min_value) || 0);
+  const maxValue = Math.max(0, parseFloat(req.body.maxValue ?? req.body.max_value) || 0);
   if (maxValue > 0 && minValue > maxValue)
     return res.status(400).json({ error: "Valor mínimo não pode ser maior que o máximo" });
 
   let drawAt = null;
-  if (req.body.draw_at) {
-    drawAt = new Date(req.body.draw_at);
+  const drawAtRaw = req.body.drawAt ?? req.body.draw_at;
+  if (drawAtRaw) {
+    drawAt = new Date(drawAtRaw);
     if (isNaN(drawAt.getTime())) return res.status(400).json({ error: "Data do sorteio inválida" });
     if (drawAt <= new Date()) return res.status(400).json({ error: "A data do sorteio deve ser no futuro" });
   }
@@ -530,13 +533,17 @@ app.put("/api/groups/:id", requireAuth, async (req, res) => {
     const name = String(req.body.name || "").trim().slice(0, 150);
     if (!name || name.length < 2) return res.status(400).json({ error: "Nome inválido" });
 
-    const minValue = Math.max(0, parseFloat(req.body.min_value) || 0);
-    const maxValue = Math.max(0, parseFloat(req.body.max_value) || 0);
+    const minValue = Math.max(0, parseFloat(req.body.minValue ?? req.body.min_value) || 0);
+    const maxValue = Math.max(0, parseFloat(req.body.maxValue ?? req.body.max_value) || 0);
+    if (maxValue > 0 && minValue > maxValue)
+      return res.status(400).json({ error: "Valor mínimo não pode ser maior que o máximo" });
 
     let drawAt = null;
-    if (req.body.draw_at) {
-      drawAt = new Date(req.body.draw_at);
+    const drawAtRaw = req.body.drawAt ?? req.body.draw_at;
+    if (drawAtRaw) {
+      drawAt = new Date(drawAtRaw);
       if (isNaN(drawAt.getTime())) return res.status(400).json({ error: "Data inválida" });
+      if (drawAt <= new Date()) return res.status(400).json({ error: "A data do sorteio deve ser no futuro" });
     }
 
     const { rows: updated } = await pool.query(

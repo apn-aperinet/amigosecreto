@@ -200,7 +200,7 @@ document.getElementById('joinConfirmBtn').addEventListener('click', async () => 
   document.getElementById('joinError').hidden = true;
   const { ok, data } = await apiFetch('/api/groups/join/' + encodeURIComponent(code), { method: 'POST' });
   if (ok) {
-    location.href = '/group.html?id=' + data.group_id;
+    location.href = '/group.html?id=' + (data.groupId || data.group_id);
   } else {
     document.getElementById('joinError').textContent = data.error || 'Código inválido.';
     document.getElementById('joinError').hidden = false;
