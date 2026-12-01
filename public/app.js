@@ -14,13 +14,7 @@ async function apiFetch(path, opts = {}) {
 }
 
 function requireAuth() {
-  if (!getToken()) {
-    document.getElementById('landingSection').hidden = false;
-    document.getElementById('appSection').hidden = true;
-    return false;
-  }
-  document.getElementById('landingSection').hidden = true;
-  document.getElementById('appSection').hidden = false;
+  if (!getToken()) { location.href = '/login.html?next=' + encodeURIComponent(location.pathname + location.search); return false; }
   return true;
 }
 
