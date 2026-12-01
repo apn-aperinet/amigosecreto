@@ -497,7 +497,7 @@ app.get("/api/groups/:id", requireAuth, async (req, res) => {
     if (!gr.length) return res.status(404).json({ error: "Grupo não encontrado" });
 
     const { rows: members } = await pool.query(
-      `SELECT u.id, u.display_name, u.email, u.avatar_url,
+      `SELECT u.id AS user_id, u.display_name, u.email, u.avatar_url,
               gm.gift_hint, gm.joined_at,
               (u.id = g.created_by) AS is_owner,
               (u.id = $2) AS is_me
